@@ -46,7 +46,13 @@ BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_RAMDISK_USE_LZ4 := true
 TARGET_KERNEL_NO_GCC := true
+# WITH_KSU=true selects the worktree carrying the KernelSU + susfs series.
+# Both trees are the same commit, so vendor modules stay ABI-compatible.
+ifeq ($(WITH_KSU),true)
+TARGET_KERNEL_SOURCE := kernel/motorola/sm6375-ksu
+else
 TARGET_KERNEL_SOURCE := kernel/motorola/sm6375
+endif
 TARGET_KERNEL_CONFIG := vendor/holi-qgki_defconfig vendor/ext_config/lineage_moto-holi.config
 
 # Platform
@@ -104,7 +110,7 @@ DEVICE_MANIFEST_FILE += $(COMMON_PATH)/manifest.xml
 BOARD_USES_METADATA_PARTITION := true
 
 # Partitions
--include vendor/lineage/config/BoardConfigReservedSize.mk
+-include vendor/matrixx/config/BoardConfigReservedSize.mk
 BOARD_EROFS_COMPRESSOR := lz4
 BOARD_EROFS_PCLUSTER_SIZE := 262144
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
