@@ -46,9 +46,14 @@ BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_RAMDISK_USE_LZ4 := true
 TARGET_KERNEL_NO_GCC := true
-# WITH_KSU=true selects the worktree carrying the KernelSU + susfs series.
-# Both trees are the same commit, so vendor modules stay ABI-compatible.
-ifeq ($(WITH_KSU),true)
+# WITH_KSU=true selects the worktree carrying the KernelSU + susfs series,
+# WITH_SUKISU=true SukiSU Ultra, WITH_KSUNEXT=true KernelSU-Next legacy.
+# All three trees are the same commit, so vendor modules stay ABI-compatible.
+ifeq ($(WITH_KSUNEXT),true)
+TARGET_KERNEL_SOURCE := kernel/motorola/sm6375-ksunext
+else ifeq ($(WITH_SUKISU),true)
+TARGET_KERNEL_SOURCE := kernel/motorola/sm6375-sukisu
+else ifeq ($(WITH_KSU),true)
 TARGET_KERNEL_SOURCE := kernel/motorola/sm6375-ksu
 else
 TARGET_KERNEL_SOURCE := kernel/motorola/sm6375
